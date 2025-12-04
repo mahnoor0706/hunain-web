@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Login Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<style>
+    /* --- Global & Container Styling --- */
+body {
+    font-family: 'Arial', sans-serif;
+    /* Gradient Background */
+    background: linear-gradient(135deg, black, rgb(48, 47, 47)); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 380px; /* Standard width for a login form */
+}
+
+/* --- Form (Card) Styling --- */
+.login-form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    /* Apply Keyframe Animation on load */
+    animation: slideIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    opacity: 0; /* Start invisible */
+}
+
+.login-form h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+/* Icon Styling */
+.icon-area {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.icon-area i {
+    font-size: 60px;
+    color: #2a2a2b;
+    border: 3px solid #2c2d2e;
+    border-radius: 50%;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.login-form:hover .icon-area i {
+    transform: scale(1.1); /* Subtle hover animation */
+}
+
+/* --- Input Group for Animation --- */
+.input-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+/* Basic Input Styling */
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 2px solid #ddd;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    color: #333;
+}
+
+/* Label Styling */
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    /* Smooth label movement */
+    transition: 0.3s ease-out; 
+}
+
+/* ANIMATION EFFECT: Label moves up and shrinks */
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -18px;
+    font-size: 12px;
+    color: #007bff;
+}
+
+/* ANIMATION EFFECT: The animated underline (focus-line) */
+.focus-line {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #242525;
+    /* Smooth growth animation */
+    transition: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+}
+
+.input-group input:focus ~ .focus-line {
+    width: 100%; /* Expand to full width on focus */
+}
+
+/* ANIMATION EFFECT: Submit Button */
+.login-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #e8f70e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    /* Smooth color and shadow transition */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    margin-top: 20px;
+}
+
+.login-btn:hover {
+    background-color: #080808;
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+}
+
+.login-btn:active {
+    transform: translateY(2px); /* Click feedback animation */
+}
+
+/* Forgot Password Link */
+.forgot-password {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.forgot-password a {
+    color: #111111;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* --- Keyframe Animation for Form Entry --- */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- RESPONSIVENESS (Optional) --- */
+/* Adjust padding on smaller screens */
+@media (max-width: 450px) {
+    .login-form {
+        padding: 30px 25px;
+        margin: 10px;
+    }
+    .icon-area i {
+        font-size: 50px;
+    }
+}
+</style>
+<body>
+
+    <div class="login-container">
+        <form class="login-form">
+            
+            <div class="icon-area">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            
+            <h2>Welcome Back</h2>
+
+            <div class="input-group">
+                <input type="text" id="username" required>
+                <label for="username">Username</label>
+                <span class="focus-line"></span>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" required>
+                <label for="password">Password</label>
+                <span class="focus-line"></span>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Log In
+            </button>
+            
+            <p class="forgot-password">
+                <a href="#">Forgot Password?</a>
+            </p>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+ body { font-family: 'Inter', sans-serif; }
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #000;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background-color: #000;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(219, 187, 3, 0.445);
+        }
+        /* Style for the simulated modal/drawer */
+        .cart-drawer {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+        .hidden-view { display: none; }
+
+        /* Filter Sidebar (Mobile) */
+        #filterSidebar {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+        #filterSidebar.open {
+            transform: translateX(0);
+        }
+
+        /* Custom style for price range slider thumb */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #10B981; /* Tailwind green-500 */
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #10B981;
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+        }

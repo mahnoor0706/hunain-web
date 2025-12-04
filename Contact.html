@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Contact Form</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<style>
+    /* --- Global & Container Styling --- */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px; /* Max width for a clean look */
+}
+
+/* --- Form Styling --- */
+.contact-form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1s ease-out; /* Form entry animation */
+}
+
+.contact-form h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 24px;
+    border-bottom: 2px solid #262727;
+    padding-bottom: 10px;
+}
+
+/* --- Input Group for Animation --- */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* Basic Input/Textarea Styling */
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    transition: border-bottom-color 0.3s ease;
+}
+
+/* Textarea specific adjustments */
+.input-group textarea {
+    resize: none;
+    height: auto;
+}
+
+/* Label Styling */
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease-out; /* Smooth label animation */
+}
+
+/* ANIMATION EFFECT: Label moving up */
+.input-group input:focus + label,
+.input-group textarea:focus + label,
+.input-group input:valid + label,
+.input-group textarea:valid + label {
+    top: -18px;
+    font-size: 12px;
+    color: #2a2a2b;
+}
+
+/* ANIMATION EFFECT: The animated underline (focus-line) */
+.focus-line {
+    position: absolute
+}
+
+.submit-btn{
+    width: 100px;
+    height: 50px;
+    background-color: rgb(20, 20, 20);
+border-radius: 40px;
+color: white;
+box-shadow: 2px 4px 5px black;
+border:1;
+
+}
+
+</style>
+<body>
+
+    <div class="container">
+        <form class="contact-form">
+            <h2>Contact Us</h2>
+
+            <div class="input-group">
+                <input type="text" id="name" required>
+                <label for="name">Your Name</label>
+                <span class="focus-line"></span>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" required>
+                <label for="email">Email Address</label>
+                <span class="focus-line"></span>
+            </div>
+
+            <div class="input-group">
+                <textarea id="message" rows="5" required></textarea>
+                <label for="message">Your Message</label>
+                <span class="focus-line"></span>
+            </div>
+
+           <a href=""> <button type="submit" class="submit-btn">
+                Send Message
+            </button>
+            </a>
+        </form>
+    </div>
+
+</body>
+</html>
